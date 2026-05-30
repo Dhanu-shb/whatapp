@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farming Vegetables - Order Fresh Produce</title>
+  <style>
+    :root{
+      --bg:#0b2b1a;
+      --text:#eafff3;
+      --muted:#b7e4c7;
+      --accent:#22c55e;
+      --accent2:#34d399;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(1200px 600px at 10% 0%, #0f5a33 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x:hidden;
+    }
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(0,0,0,0.25);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 16px;
+      flex-wrap:wrap;
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;}
+    .brand .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 18px rgba(34,197,94,0.55)}
+    nav ul{list-style:none;display:flex;gap:18px;flex-wrap:wrap;}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:10px;font-weight:800;transition:.2s ease;}
+    nav a:hover{background:rgba(34,197,94,0.15);color:var(--text)}
+
+    .container{max-width:1100px;margin:0 auto;padding:26px 20px;}
+
+    .hero{padding:30px 0 10px;display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;}
+    @media (max-width:900px){.hero{grid-template-columns:1fr;}}
+
+    .hero h1{font-size:44px;line-height:1.05;margin-bottom:12px;}
+    .hero p{color:var(--muted);font-size:18px;line-height:1.6;margin-bottom:18px;}
+
+    .cta{display:flex;gap:12px;flex-wrap:wrap;}
+    .btn{
+      border:0;cursor:pointer;padding:12px 18px;border-radius:14px;font-weight:900;
+      text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:.2s ease;
+      color:#062515;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 30px rgba(34,197,94,0.25);
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn.secondary{background:rgba(255,255,255,0.06);color:var(--text);border:1px solid rgba(255,255,255,0.12);box-shadow:none}
+
+    .hero-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);border-radius:18px;padding:18px;}
+    .hero-img{width:100%;height:260px;border-radius:14px;overflow:hidden;background:rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.08)}
+    .hero-img img{width:100%;height:100%;object-fit:cover;opacity:.95}
+    .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+    .badge{padding:10px 12px;border-radius:999px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.25);color:var(--muted);font-weight:900;font-size:13px;}
+
+    section{margin-top:34px;}
+    .section-title{font-size:26px;margin-bottom:12px;}
+    .section-sub{color:var(--muted);line-height:1.6;margin-bottom:18px;}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr);}}
+    @media (max-width:560px){.grid{grid-template-columns:1fr;}}
+
+    .card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:240px;}
+    .thumb{width:100%;height:120px;border-radius:14px;overflow:hidden;background:rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.08)}
+    .thumb img{width:100%;height:100%;object-fit:cover;opacity:.95}
+    .card h3{font-size:18px;}
+    .meta{color:var(--muted);font-size:14px;line-height:1.5;}
+    .price{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+    .price strong{font-size:20px;}
+    .buy{width:100%;justify-content:center;margin-top:10px}
+
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+    @media (max-width:900px){.steps{grid-template-columns:1fr;}}
+    .step{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);border-radius:16px;padding:16px;}
+    .step h4{margin-bottom:8px;}
+    .step p{color:var(--muted);line-height:1.6;}
+
+    .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;}
+    @media (max-width:900px){.contact-wrap{grid-template-columns:1fr;}}
+
+    form{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);border-radius:16px;padding:16px;}
+    label{display:block;color:var(--muted);font-weight:900;font-size:13px;margin:12px 0 6px;}
+    input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.14);background:rgba(0,0,0,0.2);color:var(--text);outline:none;}
+    textarea{min-height:110px;resize:vertical;}
+    .form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;}
+
+    .info-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);border-radius:16px;padding:16px;}
+    .info-card ul{margin-top:10px;padding-left:18px;color:var(--muted);line-height:1.7;}
+
+    footer{margin-top:40px;padding:22px 0;border-top:1px solid rgba(255,255,255,0.10);color:var(--muted);text-align:center;}
+
+    .toast{position:fixed;right:18px;bottom:18px;background:rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.16);color:var(--text);padding:12px 14px;border-radius:14px;display:none;z-index:20;max-width:360px;box-shadow:0 16px 50px rgba(0,0,0,0.35)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand"><span class="dot"></span>Farming Vegetables</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#contact">Contact / Order</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div>
+        <h1>Fresh Vegetables for Your Daily Needs</h1>
+        <p>Small-farm quality vegetables. Choose your items and order directly on WhatsApp.</p>
+        <div class="cta">
+          <a class="btn" href="#products">🛒 View Vegetables</a>
+          <a class="btn secondary" href="#contact">📩 Contact / Order</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-img">
+          <img src="jpg.image.png" alt="Vegetables" onerror="this.style.display='none'" />
+        </div>
+        <div class="badge-row">
+          <div class="badge">Daily Harvest</div>
+          <div class="badge">Reasonable Prices</div>
+          <div class="badge">Fresh Supply</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <h2 class="section-title">Vegetables for Sale</h2>
+      <p class="section-sub">Tap “Buy Now” to send an order message to WhatsApp (pre-filled).</p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="thumb"><img src="jpg.image.png" alt="Tomatoes" onerror="this.style.display='none'" /></div>
+          <h3>Tomatoes</h3>
+          <div class="meta">Fresh & juicy • Best for cooking</div>
+          <div class="price"><strong>₹30 / kg</strong><span style="color:var(--muted);font-weight:900;">Available</span></div>
+          <a class="btn buy" href="#" data-product="Tomatoes" data-price="30">Buy Now</a>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="jpg.image.png" alt="Onions" onerror="this.style.display='none'" /></div>
+          <h3>Onions</h3>
+          <div class="meta">Strong flavor • Long lasting</div>
+          <div class="price"><strong>₹25 / kg</strong><span style="color:var(--muted);font-weight:900;">Available</span></div>
+          <a class="btn buy" href="#" data-product="Onions" data-price="25">Buy Now</a>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="jpg.image.png" alt="Potatoes" onerror="this.style.display='none'" /></div>
+          <h3>Potatoes</h3>
+          <div class="meta">Perfect for fry, roast & curry</div>
+          <div class="price"><strong>₹20 / kg</strong><span style="color:var(--muted);font-weight:900;">Available</span></div>
+          <a class="btn buy" href="#" data-product="Potatoes" data-price="20">Buy Now</a>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="jpg.image.png" alt="Brinjal" onerror="this.style.display='none'" /></div>
+          <h3>Brinjal (Eggplant)</h3>
+          <div class="meta">Tender & fresh • Good for sambar</div>
+          <div class="price"><strong>₹35 / kg</strong><span style="color:var(--muted);font-weight:900;">Available</span></div>
+          <a class="btn buy" href="#" data-product="Brinjal" data-price="35">Buy Now</a>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="jpg.image.png" alt="Carrots" onerror="this.style.display='none'" /></div>
+          <h3>Carrots</h3>
+          <div class="meta">Sweet taste • Healthy snack</div>
+          <div class="price"><strong>₹40 / kg</strong><span style="color:var(--muted);font-weight:900;">Available</span></div>
+          <a class="btn buy" href="#" data-product="Carrots" data-price="40">Buy Now</a>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="jpg.image.png" alt="Cabbage" onerror="this.style.display='none'" /></div>
+          <h3>Cabbage</h3>
+          <div class="meta">Crunchy • Great for poriyal</div>
+          <div class="price"><strong>₹30 / kg</strong><span style="color:var(--muted);font-weight:900;">Available</span></div>
+          <a class="btn buy" href="#" data-product="Cabbage" data-price="30">Buy Now</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-sub">Choose vegetables → WhatsApp message is prepared → You confirm.</p>
+      <div class="steps">
+        <div class="step"><h4>1) Select</h4><p>Tap “Buy Now” on the vegetable.</p></div>
+        <div class="step"><h4>2) Quantity</h4><p>Type quantity in WhatsApp (edit before sending).</p></div>
+        <div class="step"><h4>3) Confirm</h4><p>We reply with availability and delivery/pickup.</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact / Order Form</h2>
+      <p class="section-sub">Send order details directly via WhatsApp using the form.</p>
+
+      <div class="contact-wrap">
+        <form id="orderForm">
+          <label for="name">Your Name</label>
+          <input id="name" name="name" placeholder="Enter name" required />
+
+          <label for="phone">Phone (optional)</label>
+          <input id="phone" name="phone" placeholder="Enter phone" />
+
+          <label for="address">Village / Area</label>
+          <input id="address" name="address" placeholder="Enter village / area" required />
+
+          <label for="message">Order Message</label>
+          <textarea id="message" name="message" placeholder="Example: Tomatoes 2kg, Onion 1kg..." required></textarea>
+
+          <div class="form-actions">
+            <button class="btn" type="submit">📩 Send on WhatsApp</button>
+            <button class="btn secondary" type="button" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="info-card">
+          <h3 style="font-size:18px;margin-bottom:8px;">Note</h3>
+          <div style="color:var(--muted);line-height:1.6;">
+            Replace the WhatsApp number in the code (near <b>WHATSAPP_NUMBER</b>) to enable ordering.
+          </div>
+          <div style="margin-top:12px;color:var(--muted);font-weight:900;">WhatsApp: <span id="waNumberLabel">[set in code]</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Farming Vegetables. All rights reserved.</footer>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =============================
+    // Set YOUR WhatsApp number here
+    // Example: 9345599824
+    // =============================
+    const WHATSAPP_NUMBER = "9345599824";
+
+
+    const waNumberLabel = document.getElementById('waNumberLabel');
+    waNumberLabel.textContent = WHATSAPP_NUMBER ? WHATSAPP_NUMBER : '[9345599824]';
+
+    const toast = document.getElementById('toast');
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.style.display = 'none', 2500);
+    }
+
+    function makeWhatsAppUrl(text){
+      if(!WHATSAPP_NUMBER){
+        showToast('WhatsApp number is not set. Edit WHATSAPP_NUMBER in index.html.');
+        return '#';
+      }
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll('[data-product]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const product = a.getAttribute('data-product');
+        const price = a.getAttribute('data-price');
+        const msg = `Hi! I want to buy ${product}. Quantity?\nEstimated price: ₹${price} / unit\nName: __\nArea: __`;
+        const url = makeWhatsAppUrl(msg);
+        if(url !== '#') window.location.href = url;
+      });
+    });
+
+    const orderForm = document.getElementById('orderForm');
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const fullText = `Hello! I would like to place an order.\n\nName: ${name}\nPhone: ${phone || '-'}\nArea: ${address}\nOrder: ${message}`;
+      const url = makeWhatsAppUrl(fullText);
+      if(url !== '#') window.location.href = url;
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => orderForm.reset());
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
